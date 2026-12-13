@@ -1,0 +1,37 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/docker/Dockerfile
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      STORAGE_DIR: /app/storage
+      UPLOAD_DIR: /app/data/uploads
+      FAQ_PATH: /app/data/faq.json
+      DATABASE_URL: sqlite:////app/storage/spring.db
+      HF_HOME: /app/storage/hf
+      CORS_ORIGINS: http://localhost
+    volumes:
+      - app_storage:/app/storage
+    depends_on:
+      - qdrant
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/docker/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  qdrant_data:
+  app_storage:
