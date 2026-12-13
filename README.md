@@ -59,28 +59,3 @@ docker compose -f docker-compose.prod.yml up --build
 | `CORS_ORIGINS` | разрешённые origin frontend |
 
 Ключи не отдаются frontend и маскируются в ошибках API. SSL не отключается. Для GigaChat положите CA bundle в `certs/russian_trusted_root_ca_pem.crt`.
-
-## Реализовано
-
-- Hybrid RAG, индексация FAQ и загруженных PDF/DOCX/TXT.
-- AI Chat с источниками, моделью и latency.
-- Dashboard и мониторинг по реальным логам SQLite.
-- BERT-классификация, если есть `outputs/bert-ticket-classifier`.
-- LLM Router с абстракцией `LLMProvider` (OpenAI-compatible и GigaChat).
-- Сравнение промптов при доступном LLM; faithfulness/correctness/hit-rate только при данных.
-- Карточки LoRA-экспериментов без автозапуска обучения.
-- Langfuse, если заданы ключи.
-
-## Пока не реализовано / ограничения
-
-- BM25 живёт в памяти процесса.
-- Router — эвристика, не обученный intent-классификатор.
-- Faithfulness — лексическое пересечение, не LLM-as-judge.
-- Стоимость API провайдеры в этом MVP не отдают.
-- Обучение BERT/LoRA выполняется только скриптами, не из UI.
-
-## Обучение моделей
-
-BERT: `data/tickets.csv` с колонками `text,label`, затем `python scripts/train_bert.py`.
-
-LoRA: `python scripts/train_lora.py`. На машине без GPU/MPS обучение из интерфейса блокируется.
