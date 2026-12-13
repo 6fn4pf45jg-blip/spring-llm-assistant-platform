@@ -1,0 +1,35 @@
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local data and model artifacts
+storage/
+outputs/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE and OS
+.DS_Store
+.cursor/
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+*.bak
